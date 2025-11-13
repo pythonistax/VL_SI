@@ -1,0 +1,38 @@
+{
+  "input_directory": ".",
+  "gwid_file": "GWID_SI.xls",
+  "sales_file": "Sales By Gateway.xlsx",
+  "rubric_file": "SI_EOM-Rubric.xlsx",
+  "output_file": "DEPREC_output.xlsx",
+  "date_format": "%Y-%m-%d",
+  "bank_filter": "chase",
+  "reserve_factor": 0.85,
+  "fuzzy_match_threshold": 85,
+  "date_tolerance_days": 1,
+  "amount_tolerance": 0.01,
+  "variance_tolerance": 0.02,
+  "critical_variance_threshold": 0.1,
+  "chunk_size": 1000,
+  "max_workers": 4,
+  "required_columns": {
+    "chase_columns": [
+      "details",
+      "postingdate",
+      "description",
+      "amount",
+      "type"
+    ],
+    "gwid_columns": [
+      "gwid",
+      "mid",
+      "processor",
+      "corp"
+    ],
+    "sales_columns": [
+      "gateway_id",
+      "gateway",
+      "total",
+      "chargeback_lost_rev"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+amount_tolerance: 0.01
+analysis_date: '2025-10-25'
+bank_file_patterns:
+- '**/Chase*_Activity_*.*'
+bank_parser: chase
+client_name: SI
+crm_file: Sales By Gateway.xlsx
+crm_transformer: sticky_io
+date_format: '%Y-%m-%d'
+fuzzy_match_threshold: 85
+gwid_file: GWID_SI.xls
+input_directory: .
+output_directory: ./outputs
+reserve_rate: 0.15
+rubric_file: SI_EOM-Rubric.xlsx
+telegram_chat_id: '-1002957414586'
+telegram_enabled: true
+variance_tolerance: 0.02

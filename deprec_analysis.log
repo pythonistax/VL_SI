@@ -1,0 +1,8 @@
+2025-10-25 00:14:23,487 - __main__ - INFO - Starting DEPREC analysis for SI
+2025-10-25 00:14:23,487 - __main__ - INFO - Loading bank statement data...
+2025-10-25 00:14:23,488 - __main__ - INFO - Found 0 Chase activity files
+2025-10-25 00:14:23,489 - __main__ - ERROR - DEPREC analysis failed: No bank statement files found
+2025-10-25 00:14:34,608 - __main__ - INFO - Starting DEPREC analysis for SI
+2025-10-25 00:14:34,609 - __main__ - INFO - Loading bank statement data...
+2025-10-25 00:14:34,611 - __main__ - INFO - Found 0 Chase activity files
+2025-10-25 00:14:34,611 - __main__ - ERROR - DEPREC analysis failed: No bank statement files found

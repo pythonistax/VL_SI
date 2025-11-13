@@ -1,0 +1,1 @@
+C:\Users\mmsou\AppData\Local\Programs\Python\Python312\python.exe: can't open file 'c:\\Users\\mmsou\\Documents\\Valerius Labs\\Clients\\SmartImpact\\DEPREC\\compare_detailed.py': [Errno 2] No such file or directory

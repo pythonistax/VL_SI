@@ -1,0 +1,195 @@
+# ============================================================================
+# GUIDE: Converting general_deprec_code.ipynb to Two Python Scripts
+# ============================================================================
+# This guide explains what needs to be added when converting the notebook
+# into bank_statement_retriever_and_organizer.py and CRM_report_integrator_with_bank_statements.py
+
+# ============================================================================
+# PART 1: bank_statement_retriever_and_organizer.py
+# ============================================================================
+# Location: Add this code AT THE END of the script (after all DataFrames are created)
+# Purpose: Save all DataFrames to pickle files for the CRM script to load
+
+import pickle
+from pathlib import Path
+
+# Define data directory (same directory as scripts)
+data_dir = Path(__file__).parent if '__file__' in globals() else Path.cwd()
+data_dir = Path.cwd()  # Use current working directory for server deployment
+
+# Save all required DataFrames and variables
+print("\n" + "="*80)
+print("SAVING DATA FOR CRM REPORT INTEGRATOR")
+print("="*80)
+
+try:
+    # Save DataFrames
+    with open(data_dir / 'deprec_gwids_df.pkl', 'wb') as f:
+        pickle.dump(gwids_df, f)
+    print("✓ Saved: gwids_df")
+
+    with open(data_dir / 'deprec_gwid_df.pkl', 'wb') as f:
+        pickle.dump(gwid_df, f)
+    print("✓ Saved: gwid_df")
+
+    with open(data_dir / 'deprec_processor_df.pkl', 'wb') as f:
+        pickle.dump(processor_df, f)
+    print("✓ Saved: processor_df")
+
+    with open(data_dir / 'deprec_corps_df.pkl', 'wb') as f:
+        pickle.dump(corps_df, f)
+    print("✓ Saved: corps_df")
+
+    with open(data_dir / 'deprec_result_df.pkl', 'wb') as f:
+        pickle.dump(result_df, f)
+    print("✓ Saved: result_df")
+
+    with open(data_dir / 'deprec_releases_df.pkl', 'wb') as f:
+        pickle.dump(releases_df, f)
+    print("✓ Saved: releases_df")
+
+    with open(data_dir / 'deprec_central_df.pkl', 'wb') as f:
+        pickle.dump(central_df, f)
+    print("✓ Saved: central_df")
+
+    print("\n✓ All data saved successfully! CRM report integrator can now load this data.")
+    print(f"✓ Data saved in: {data_dir}")
+    print("="*80 + "\n")
+
+except Exception as e:
+    print(f"\n❌ ERROR: Failed to save data for CRM report integrator: {e}")
+    print("⚠️  CRM report integrator may not have access to required data.")
+    raise
+
+
+# ============================================================================
+# PART 2: CRM_report_integrator_with_bank_statements.py
+# ============================================================================
+# Location: Add this code AT THE BEGINNING of the script (before any other code)
+# Purpose: Load all DataFrames saved by bank_statement_retriever_and_organizer.py
+
+# Converted from general_deprec_code.ipynb
+
+# ============================================================================
+# IMPORTS AND SETUP
+# ============================================================================
+import pandas as pd
+import numpy as np
+import pickle
+from pathlib import Path
+from datetime import datetime
+
+# Load helper function
+def clean_column_names(df):
+    df.columns = (
+        df.columns.str.strip()
+        .str.lower()
+        .str.replace(r'\W+', '_', regex=True)
+        .str.replace(r'_+', '_', regex=True)
+        .str.rstrip('_')
+    )
+    return df
+
+# ============================================================================
+# LOAD DATA FROM BANK STATEMENT RETRIEVER
+# ============================================================================
+data_dir = Path.cwd()
+
+print("\n" + "="*80)
+print("LOADING DATA FROM BANK STATEMENT RETRIEVER")
+print("="*80)
+
+try:
+    with open(data_dir / 'deprec_gwids_df.pkl', 'rb') as f:
+        gwids_df = pickle.load(f)
+    print("✓ Loaded: gwids_df")
+
+    with open(data_dir / 'deprec_gwid_df.pkl', 'rb') as f:
+        gwid_df = pickle.load(f)
+    print("✓ Loaded: gwid_df")
+
+    with open(data_dir / 'deprec_processor_df.pkl', 'rb') as f:
+        processor_df = pickle.load(f)
+    print("✓ Loaded: processor_df")
+
+    with open(data_dir / 'deprec_corps_df.pkl', 'rb') as f:
+        corps_df = pickle.load(f)
+    print("✓ Loaded: corps_df")
+
+    with open(data_dir / 'deprec_result_df.pkl', 'rb') as f:
+        result_df = pickle.load(f)
+    print("✓ Loaded: result_df")
+
+    with open(data_dir / 'deprec_releases_df.pkl', 'rb') as f:
+        releases_df = pickle.load(f)
+    print("✓ Loaded: releases_df")
+
+    with open(data_dir / 'deprec_central_df.pkl', 'rb') as f:
+        central_df = pickle.load(f)
+    print("✓ Loaded: central_df")
+
+    print("\n✓ All data loaded successfully!")
+    print("="*80 + "\n")
+
+except FileNotFoundError as e:
+    print(f"\n❌ ERROR: Required data file not found: {e}")
+    print("⚠️  Please run bank_statement_retriever_and_organizer.py first!")
+    raise
+
+
+# ============================================================================
+# OTHER IMPORTANT CHANGES
+# ============================================================================
+
+# 1. Replace all `display()` calls with `print()`
+#    - Jupyter notebooks use display() to render DataFrames nicely
+#    - Python scripts need print() instead
+#    Example:
+#      display(df.head())  →  print(df.head())
+
+# 2. Replace `await main()` with `asyncio.run(main())`
+#    - Notebooks support top-level await
+#    - Scripts need asyncio.run() wrapper
+#    Example:
+#      await main()  →  import asyncio
+#                       asyncio.run(main())
+
+# 3. Import pickle and Path at the top of each script:
+#    - bank_statement_retriever_and_organizer.py: Already has imports, just add pickle export code at end
+#    - CRM_report_integrator_with_bank_statements.py: Add full import section at beginning
+
+# 4. Verify Sales By Gateway file path in CRM script:
+#    - Make sure the filename matches: "Sales By Gateway1.xlsx" or "Sales_By_Gateway.csv"
+#    - This should be downloaded by SI_DEPREC_playwright.py before running CRM script
+
+# ============================================================================
+# EXECUTION ORDER (Server Deployment)
+# ============================================================================
+
+# Step 1: Run SI_DEPREC_playwright.py
+#   - Downloads Sales_By_Gateway.csv from CRM
+#   - Extracts from ZIP and saves to current directory
+
+# Step 2: Run bank_statement_retriever_and_organizer.py
+#   - Processes bank statements
+#   - Saves 7 pickle files (gwids_df, gwid_df, processor_df, corps_df, result_df, releases_df, central_df)
+
+# Step 3: Run CRM_report_integrator_with_bank_statements.py
+#   - Loads 7 pickle files
+#   - Integrates with Sales_By_Gateway.csv
+#   - Generates Telegram report and Excel export
+
+# ============================================================================
+# PICKLE FILES CREATED
+# ============================================================================
+# These files are created in the current working directory:
+#
+# 1. deprec_gwids_df.pkl        - Gateway ID mapping data
+# 2. deprec_gwid_df.pkl          - GWID pivot table
+# 3. deprec_processor_df.pkl     - Processor pivot table
+# 4. deprec_corps_df.pkl         - Corp pivot table
+# 5. deprec_result_df.pkl        - Main transaction results
+# 6. deprec_releases_df.pkl      - Reserve releases data
+# 7. deprec_central_df.pkl       - Central consolidated bank data
+#
+# These files allow the two scripts to communicate without running as a single process.
